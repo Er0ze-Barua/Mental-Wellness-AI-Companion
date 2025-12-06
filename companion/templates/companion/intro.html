@@ -1,0 +1,27 @@
+{% extends "companion/base.html" %}
+{% block content %}
+
+<div class="chat-container" style="text-align: center; justify-content: center; height: auto; min-height: 60vh; padding: 40px;">
+    <div style="text-align: right; margin-bottom: 20px;">
+    <a href="{% url 'dashboard' %}" style="color: #E67E22; text-decoration: none; font-weight: bold;">
+        View My Profile &rarr;
+    </a>
+</div>
+    <h1 style="color: #E67E22; margin-bottom: 10px;">Welcome, {{ user.username|title }}</h1>
+    <h2 style="font-size: 1.2rem; color: #ddd; margin-bottom: 30px; font-weight: normal;">
+        How are you feeling today?
+    </h2>
+
+    <form method="POST" style="display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 400px; margin: 0 auto;">
+        {% csrf_token %}
+        
+        <textarea name="user_text" rows="4" placeholder="Describe what's on your mind..." required
+                  style="width: 100%; padding: 15px; border-radius: 15px; border: none; background-color: #f1f1f1; font-family: inherit; font-size: 1rem; resize: none;"></textarea>
+        
+        <button type="submit" class="btn-yes" style="font-size: 1.1rem; padding: 12px;">
+            Continue
+        </button>
+    </form>
+
+</div>
+{% endblock %}

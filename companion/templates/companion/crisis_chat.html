@@ -1,0 +1,32 @@
+{% extends "companion/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="chat-container" style="background-color: rgba(60, 20, 20, 0.9); border: 1px solid #ff4444;">
+    
+    <div style="text-align: center; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 15px;">
+        <h3 style="color: #ff6b6b; margin: 0;">Support Mode</h3>
+        <p style="font-size: 0.9rem; margin: 5px 0;">You are not alone. I'm here to listen.</p>
+        <div style="background-color: #ff4444; color: white; padding: 10px; border-radius: 8px; margin-top: 10px; font-weight: bold;">
+            Helpline (India): 9152987821 (iCall)
+        </div>
+    </div>
+
+    <div class="chat-history">
+        {% for message in chat_history %}
+            <div class="chat-message {{ message.sender }}">
+                <p>{{ message.message|linebreaksbr }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <form class="chat-form" method="POST">
+        {% csrf_token %}
+        <input type="text" name="user_text" placeholder="Tell me what's on your mind..." autocomplete="off" required>
+        <button type="submit" style="background-color: #ff6b6b;">Send</button>
+    </form>
+    
+
+
+</div>
+{% endblock %}

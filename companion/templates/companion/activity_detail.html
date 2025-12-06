@@ -1,0 +1,41 @@
+{% extends "companion/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="chat-container" style="text-align: center; height: auto; min-height: 80vh; padding: 30px;">
+
+    <h1 style="color: #E67E22; margin-bottom: 10px; font-size: 2rem;">{{ activity.title }}</h1>
+    
+    <div style="margin-bottom: 30px;">
+        {% for tag in activity.tags %}
+            <span style="background-color: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; margin: 0 5px; color: #ccc;">
+                #{{ tag }}
+            </span>
+        {% endfor %}
+    </div>
+
+    <div style="background-color: rgba(0, 0, 0, 0.2); padding: 25px; border-radius: 15px; text-align: left; margin-bottom: 25px; border-left: 5px solid #28a745;">
+        <h3 style="color: #28a745; margin-top: 0; margin-bottom: 15px;">How to do it:</h3>
+        <p style="font-size: 1.1rem; line-height: 1.6; color: #fff;">
+            {{ activity.user_description }}
+        </p>
+    </div>
+
+    <div style="background-color: rgba(0, 0, 0, 0.2); padding: 25px; border-radius: 15px; text-align: left; margin-bottom: 40px; border-left: 5px solid #17a2b8;">
+        <h3 style="color: #17a2b8; margin-top: 0; margin-bottom: 15px;">Why it helps:</h3>
+        <p style="font-size: 1rem; line-height: 1.5; color: #ccc;">
+            {{ activity.ai_description }}
+        </p>
+    </div>
+
+    <div style="display: flex; gap: 15px; justify-content: center;">
+        <a href="{% url 'activity_select' %}" class="btn-activity" style="background-color: #6c757d; padding: 12px 25px;">
+            &larr; Back
+        </a>
+        <a href="{% url 'default_chat' %}" class="btn-yes" style="padding: 12px 25px;">
+            I'm Done (Return to Chat)
+        </a>
+    </div>
+
+</div>
+{% endblock %}

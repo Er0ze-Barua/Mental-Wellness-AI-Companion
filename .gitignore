@@ -1,0 +1,19 @@
+# --- Python & Django ---
+__pycache__/
+*.py[cod]
+db.sqlite3
+.env
+
+# --- Virtual Environment ---
+major/
+venv/
+env/
+
+# --- AI Models (Too big for GitHub) ---
+models/
+*.bin
+*.pth
+*.safetensors
+
+# --- OS generated files ---
+.DS_Store

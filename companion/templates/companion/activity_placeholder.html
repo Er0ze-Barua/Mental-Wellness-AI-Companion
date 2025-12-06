@@ -1,0 +1,18 @@
+{% extends 'companion/base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="chat-container">
+        <div class="chat-window">
+            <div class="chat-message ai-message">
+                <p>{{ ai_response }}</p>
+            </div>
+             <div class="chat-message ai-message">
+                <p>(This is where the guided, multi-step exercise would take place.)</p>
+            </div>
+        </div>
+        <div class="message-form">
+            <a href="{% url 'intro' %}">Start a New Conversation</a>
+        </div>
+    </div>
+{% endblock %}

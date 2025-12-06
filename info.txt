@@ -1,0 +1,52 @@
+==================================================================
+PROJECT BRIEF: AI-Powered Mental Wellness Companion
+==================================================================
+
+### 1. PROJECT OVERVIEW (THE "WHY")
+
+Our goal is to build a fully offline, private, and secure AI-powered application using Django. This is not just a simple chatbot. It's a "Wellness Companion" designed to be a thoughtful, empathetic tool that guides users through their feelings in a structured way.
+
+The core philosophy is user privacy and a safe, supportive experience. All AI models run locally on the user's machine, and no data ever leaves their computer.
+
+### 2. THE JOURNEY (THE "STORY" OF HOW WE GOT HERE)
+
+Our development process was a real-world journey of research, development, and intense debugging. Understanding this journey is key to understanding why our final architecture is designed the way it is.
+
+* **Phase 1: Data & Models:** We started by sourcing two large datasets from Kaggle and Hugging Face. In a data-preprocessing notebook, we cleaned over 400,000 text samples to create two custom, training-ready datasets: one for crisis detection and one for emotion classification. The plan was to fine-tune two "specialist" AI models for these specific tasks.
+
+* **Phase 2: The Training & Debugging Saga:** This was the most challenging part.
+    * **The Colab Problem:** Our first attempts to train the models on Google Colab were met with an inexplicable bug that caused the GPU to run at extremely slow, CPU-like speeds. After extensive debugging, we proved the issue was with the Colab environment itself.
+    * **The Kaggle Pivot:** We switched to Kaggle Notebooks, which provided a more stable environment and allowed us to successfully train our two specialist models. We trained MentalBERT for crisis detection (achieving an outstanding ~98% F1 score) and DistilBERT for emotion classification.
+    * **The Local Hardware Wall:** When integrating the main conversational "Brain" model, we discovered a hard hardware limit on a standard 16GB RAM laptop. Larger models like Llama 3 and Phi-3-mini required more free RAM than was available.
+    * **The Final AI Choice:** After testing, we made the strategic decision to use Gemma:2b as our "Brain." It's a powerful model from Google that is small enough to run reliably on consumer hardware, perfectly fitting our "fully offline" requirement.
+
+* **Phase 3: Architecture & Integration:** We started building the Django app. We initially tried a complex Single-Page Application (SPA) with JavaScript. However, we found this was becoming too complex and decided to pivot to a simpler, more robust **Multi-Page Application (MPA)** architecture. This is our current, successful design.
+
+### 3. FINAL TECHNICAL ARCHITECTURE (THE "HOW")
+
+Our application is built on a "specialist team" model, with each component having a clear job.
+
+* **Overall Structure:** A **Multi-Page Application (MPA)** built with **Django**. Each major "segment" of the conversation (Intro, Mood Confirmation, Activity Selection) is its own webpage, which makes the logic clean and robust.
+
+* **The AI "Specialist Team":**
+    * **Crisis Specialist (MentalBERT):** A fine-tuned model that runs on EVERY user input as a mandatory safety check.
+    * **Mood Analyst (DistilBERT):** A fine-tuned model that classifies the user's emotion to help guide the conversation.
+    * **The Brain (Gemma:2b):** Our main conversationalist, run locally via **Ollama**. It receives instructions and context from our Django app and generates empathetic, human-like responses.
+    * **The Archivist (all-MiniLM-L6-v2):** Our "memory" model. It will be used to search the conversation history (RAG system).
+
+* **The Conversational Flow (FSM):** The entire conversation is managed by a **Finite State Machine (FSM)** in our `views.py` file. We use the Django session to keep track of the user's current "state" (e.g., `INTRO_STATE`, `MOOD_CONFIRM_STATE`).
+
+* **The "Hybrid" Logic:** We use simple, reliable **Python code** for the hard logic (like deciding which state to go to). We then use the **AI (Gemma:2b)** for the creative part (formulating the conversational response for that state).
+
+* **Prompt Management:** All the instructions and "personality scripts" for Gemma:2b are stored in a separate, organized `prompts.py` file.
+
+* **Data Persistence:** All conversations are saved to a local **SQLite database** using a Django model called `ChatMessage`. This creates the permanent long-term memory for the user.
+
+### 4. CURRENT STATUS & IMMEDIATE NEXT STEPS
+
+* **Current Status:** We have a functional multi-page application. The core conversational journey from the intro page -> mood confirmation -> activity selection is working. The database is set up, and the new dark mode design is implemented.
+
+* **Immediate Next Task:** Our next step is to stop using placeholder pages and build out the full, multi-step **guided activity** for the "Sadness" path. This will involve:
+    1.  Adding new states to our FSM in `views.py`.
+    2.  Creating new, specific prompts in `prompts.py` to guide the user through the exercise.
+    3.  Creating a new `activity.html` template to display the exercise.

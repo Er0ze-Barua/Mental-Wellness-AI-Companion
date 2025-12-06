@@ -1,0 +1,61 @@
+{% extends "companion/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="chat-container" style="height: 80vh; display: flex; flex-direction: column;">
+    
+    <div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+        <a href="{% url 'intro' %}" style="text-decoration: none; color: #aaa; font-size: 1.1rem; display: flex; align-items: center; gap: 5px; transition: color 0.3s;">
+            <span>&larr;</span> <span>Back</span>
+        </a>
+
+        <h2 style="color: #E67E22; margin: 0; font-size: 1.5rem;">My Journey</h2>
+        
+        <div style="width: 50px;"></div> 
+    </div>
+
+    <div class="history-scroll-area" style="flex-grow: 1; overflow-y: auto; padding-right: 10px; margin-bottom: 20px;">
+
+        {% if history %}
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                {% for session in history %}
+                <div style="padding: 15px; border-radius: 10px; transition: transform 0.2s;
+                            {% if session.is_crisis %} 
+                                background-color: rgba(60, 20, 20, 0.6); border-left: 5px solid #ff4444; 
+                            {% else %} 
+                                background-color: rgba(0,0,0,0.2); border-left: 5px solid #E67E22; 
+                            {% endif %}">
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="font-weight: bold; font-size: 1rem;
+                                    color: {% if session.is_crisis %}#ff6b6b{% else %}#E67E22{% endif %};">
+                            {% if session.is_crisis %}⚠️ CRISIS ALERT{% else %}{{ session.detected_mood }}{% endif %}
+                        </span>
+                        <span style="color: #888; font-size: 0.8rem;">
+                            {{ session.timestamp|date:"M d, Y, h:i A" }}
+                        </span>
+                    </div>
+                    
+                    <p style="margin: 0; color: #ddd; font-size: 0.9rem; line-height: 1.4;">
+                        {{ session.conversation_summary }}
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 40px; color: #888;">
+                <p style="font-size: 1.1rem;">No history yet.</p>
+                <p>Complete a chat session to see your progress here!</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div style="flex-shrink: 0; text-align: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <a href="{% url 'logout' %}" style="color: #dc3545; text-decoration: none; font-size: 0.9rem; font-weight: bold;">
+            Logout
+        </a>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "companion/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="chat-container">
+
+    <div class="chat-message user">
+        <p>{{ user_text }}</p>
+    </div>
+
+    <div class="chat-message ai">
+        <p>
+            {% if is_first_guess %}
+                Thank you for sharing. It sounds like you're feeling <strong>{{ current_guess }}</strong>.
+            {% else %}
+                My apologies. I do believe your mood is <strong>{{ current_guess }}</strong>?
+            {% endif %}
+        </p>
+    </div>
+
+    <form class="mood-confirm-form" method="POST">
+        {% csrf_token %}
+        <button type="submit" name="confirmation" value="yes" class="btn btn-yes">
+            Yes, that's right
+        </button>
+        <button type="submit" name="confirmation" value="no" class="btn btn-no">
+            No, not quite
+        </button>
+    </form>
+
+</div>
+{% endblock %}

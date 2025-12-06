@@ -1,0 +1,26 @@
+{% extends "companion/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="chat-container">
+
+    <div class="chat-history">
+        {% for message in chat_history %}
+            <div class="chat-message {{ message.sender }}">
+                <p>{{ message.message|linebreaksbr }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <form class="chat-form" method="POST">
+        {% csrf_token %}
+        <input type="text" name="user_text" placeholder="Type your message..." autocomplete="off" required>
+        <button type="submit">Send</button>
+    </form>
+
+    <a href="{% url 'process_chat_summary' %}" class="btn btn-activity">
+        I'm ready for an activity
+    </a>
+
+</div>
+{% endblock %}
