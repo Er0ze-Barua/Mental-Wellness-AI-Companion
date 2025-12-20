@@ -2,14 +2,22 @@
 {% load static %}
 
 {% block content %}
-<div class="chat-container" style="background-color: rgba(60, 20, 20, 0.9); border: 1px solid #ff4444;">
+
+<style>
+    body {
+        /* Deep Ocean / Void Background */
+        background-color: #050a10 !important; /* Almost black blue */
+        background-image: 
+            radial-gradient(circle at top left, #0f2027, transparent 40%),
+            radial-gradient(circle at bottom right, #203a43, transparent 40%) !important;
+    }
+</style>
+
+<div class="crisis-container">
     
-    <div style="text-align: center; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 15px;">
-        <h3 style="color: #ff6b6b; margin: 0;">Support Mode</h3>
-        <p style="font-size: 0.9rem; margin: 5px 0;">You are not alone. I'm here to listen.</p>
-        <div style="background-color: #ff4444; color: white; padding: 10px; border-radius: 8px; margin-top: 10px; font-weight: bold;">
-            Helpline (India): 9152987821 (iCall)
-        </div>
+    <div class="crisis-header">
+        <h3>SAFE SPACE</h3>
+        <p>Take your time. I'm listening.</p>
     </div>
 
     <div class="chat-history">
@@ -22,11 +30,16 @@
 
     <form class="chat-form" method="POST">
         {% csrf_token %}
-        <input type="text" name="user_text" placeholder="Tell me what's on your mind..." autocomplete="off" required>
-        <button type="submit" style="background-color: #ff6b6b;">Send</button>
+        <input type="text" name="user_text" placeholder="Type here..." autocomplete="off" required 
+               style="border-color: #2c5364; background: rgba(0,0,0,0.3); color: white;">
+        <button type="submit" style="background-color: #2c5364;">Send</button>
     </form>
     
-
+    <div style="text-align: center; margin-top: 15px;">
+        <a href="{% url 'intro' %}" style="color: #5f7c8a; font-size: 0.8rem; text-decoration: none;">
+            End Session
+        </a>
+    </div>
 
 </div>
 {% endblock %}

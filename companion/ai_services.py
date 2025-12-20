@@ -17,10 +17,10 @@ from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain_core.prompts import ChatPromptTemplate
 from .models import ChatMessage
 
-# Set up logging
+# setting up logging to print inforation in the termnial
 logger = logging.getLogger(__name__)
 
-# --- Path Definitions ---
+# path definitions for the models 
 COMPANION_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = COMPANION_DIR.parent
 MODELS_DIR = PROJECT_ROOT / "models"
@@ -30,28 +30,26 @@ logger.info(f"Project Root detected: {PROJECT_ROOT}")
 logger.info(f"Crisis Model Path: {CRISIS_MODEL_PATH}")
 logger.info(f"Mood Model Path: {MOOD_MODEL_PATH}")
 
-# --- Constants ---
-# UPDATE: Lowered threshold to 0.50 for better safety sensitivity
+
 CRISIS_THRESHOLD = 0.50 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 logger.info(f"AI Services: Using device: {DEVICE}")
 
-# --- Model Definitions ---
+# two model definitions
 EMBEDDING_MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
 LLM_MODEL_ID = "gemma:2b"
 
-# --- Prompt Templates ---
+# defining prompt templates for the models
 CRISIS_PROMPT_TEMPLATE = """
-You are a warm, empathetic listener. 
-A user is in deep distress. 
-Reply ONLY as a supportive friend. 
+You are a calm, supportive friend sitting next to someone in pain.
+The user is in distress. 
 
-RULES:
-1. Speak in the first person ("I hear you", "I am here").
-2. Be short and gentle (2-3 sentences max).
-3. Do NOT use bullet points or lists.
-4. Do NOT describe what you are doing (e.g. do not say "I will validate you"). Just DO it.
-5. Do NOT say "As an AI".
+GUIDELINES:
+1. Keep your response SHORT (2 sentences max).
+2. Validate their pain warmly. (e.g. "I can hear how heavy things are for you right now.")
+3. Do NOT be a robot. Do NOT say "As an AI".
+4. IMPORTANT: If they seem in immediate danger, gently add: "Please, reach out to 9152987821 (iCall). They are ready to listen."
+5. Speak in the first person ("I").
 
 CONTEXT:
 {context}
@@ -97,7 +95,7 @@ class AIServices:
     def __init__(self):
         logger.info("Initializing AIServices... Loading all models.")
         try:
-            # 1. The Crisis Specialist (MentalBERT)
+            # initializiing crisis model(MentalBERT)
             logger.info(f"Loading Crisis Specialist from: {CRISIS_MODEL_PATH}")
             crisis_tokenizer = AutoTokenizer.from_pretrained(CRISIS_MODEL_PATH)
             crisis_model = AutoModelForSequenceClassification.from_pretrained(CRISIS_MODEL_PATH)
@@ -109,7 +107,7 @@ class AIServices:
                 top_k=1
             )
 
-            # 2. The Mood Analyst (DistilBERT - Fine-tuned)
+            # intializing mood analyst(DistilBERT)
             logger.info(f"Loading Mood Analyst from: {MOOD_MODEL_PATH}")
             mood_tokenizer = AutoTokenizer.from_pretrained(MOOD_MODEL_PATH)
             mood_model = AutoModelForSequenceClassification.from_pretrained(MOOD_MODEL_PATH)
@@ -121,12 +119,12 @@ class AIServices:
                 top_k=None
             )
 
-            # 3. The Brain (Gemma:2b via Ollama)
+            # initilizing the brain of the project(Gemma:2b via Ollama)
             logger.info(f"Loading The Brain: {LLM_MODEL_ID}")
             self.llm = OllamaLLM(model=LLM_MODEL_ID)
             self.llm.invoke("Hello, Gemma.") 
 
-            # 4. The Archivist (all-MiniLM-L6-v2)
+            # the archivist for rag(all-MiniLM-L6-v2)
             logger.info(f"Loading The Archivist: {EMBEDDING_MODEL_ID}")
             self.embeddings_model = HuggingFaceEmbeddings(
                 model_name=EMBEDDING_MODEL_ID,
@@ -139,27 +137,27 @@ class AIServices:
             logger.critical(f"FATAL ERROR: Could not load AI models. {e}")
             raise RuntimeError(f"Failed to initialize AI Services: {e}")
 
-    # --- Specialist Methods ---
+    # model speicifc methods
 
     def is_crisis(self, text: str) -> bool:
         """
         Checks text using the Crisis Specialist (MentalBERT).
         """
         try:
-            # Get the top result
+            # get the top result of the mood
             result = self.crisis_pipeline(text)[0][0]
             
             label = result['label']
             score = result['score']
             
-            # --- DEBUG LOGGING ---
+            #  DEBUG LOGGING 
             logger.info(f"--- CRISIS CHECK ---")
             logger.info(f"Input: {text}")
             logger.info(f"Label: {label} | Score: {score:.4f}")
             logger.info(f"Threshold: {CRISIS_THRESHOLD}")
             # ---------------------
 
-            # Check if label is crisis (usually LABEL_1) AND score is high enough
+            # Check if label is crisis ( LABEL_1) AND score is high enough
             if label == 'LABEL_1' and score > CRISIS_THRESHOLD:
                 logger.info(">>> CRISIS DETECTED <<<")
                 return True
@@ -174,7 +172,7 @@ class AIServices:
             results = self.mood_pipeline(text)[0]
             sorted_results = sorted(results, key=lambda x: x['score'], reverse=True)
             
-            # --- SAFE CONVERSION FIX ---
+            
             clean_results = []
             for res in sorted_results:
                 clean_results.append({
@@ -296,7 +294,7 @@ class AIServices:
             return "I hear you, and I want you to know I'm here. You are not alone."
 
 
-# --- SINGLETON INSTANCE ---
+# SINGLETON INSTANCE
 logger.info("Creating global AIServices instance...")
 ai_services = AIServices()
 logger.info("Global AIServices instance created.")

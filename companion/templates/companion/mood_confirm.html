@@ -1,32 +1,33 @@
 {% extends "companion/base.html" %}
-{% load static %}
-
 {% block content %}
-<div class="chat-container">
 
-    <div class="chat-message user">
-        <p>{{ user_text }}</p>
+<div class="intro-card" style="max-width: 600px; padding: 40px;">
+
+    <h2 style="color: #aaa; font-weight: 300; font-size: 1.1rem; margin-bottom: 20px;">
+        I've been listening to you...
+    </h2>
+
+    <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; margin-bottom: 30px; font-style: italic; color: #ccc;">
+        "{{ user_text|truncatewords:20 }}"
     </div>
 
-    <div class="chat-message ai">
-        <p>
-            {% if is_first_guess %}
-                Thank you for sharing. It sounds like you're feeling <strong>{{ current_guess }}</strong>.
-            {% else %}
-                My apologies. I do believe your mood is <strong>{{ current_guess }}</strong>?
-            {% endif %}
-        </p>
-    </div>
+    <h1 style="font-size: 2.5rem; margin-bottom: 10px; background: linear-gradient(90deg, #E67E22, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        {{ current_guess }}?
+    </h1>
+    <p style="color: #888; margin-bottom: 40px;">Does this capture how you're feeling?</p>
 
-    <form class="mood-confirm-form" method="POST">
+    <form method="POST" style="display: flex; gap: 20px; justify-content: center;">
         {% csrf_token %}
-        <button type="submit" name="confirmation" value="yes" class="btn btn-yes">
-            Yes, that's right
+        
+        <button type="submit" name="confirmation" value="yes" class="modern-btn" style="width: 140px; font-size: 1.1rem;">
+            Yes, it does
         </button>
-        <button type="submit" name="confirmation" value="no" class="btn btn-no">
+
+        <button type="submit" name="confirmation" value="no" class="btn-glass" style="width: 140px; justify-content: center; cursor: pointer;">
             No, not quite
         </button>
     </form>
 
 </div>
+
 {% endblock %}

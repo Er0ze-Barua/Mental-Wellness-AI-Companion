@@ -1,351 +1,402 @@
-/* companion/static/companion/css/style.css */
-
-/* --- 1. Font Import --- */
-@import url('https://fonts.googleapis.com/css2?family=Neue+Montreal:wght@400;500;700&display=swap');
-
-/* --- 2. Color Theme Variables --- */
+/* =========================================
+   1. GLOBAL VARIABLES & RESET
+   ========================================= */
 :root {
-    --bg-color: #161316;
-    --text-color: #FFFFFF;
-    --text-color-muted: #BABABA;
-    --accent-color: #FF6D29;
-    --glass-bg: rgba(69, 51, 39, 0.25); /* #453027 with 25% opacity */
+    /* Primary Warm Theme */
+    --bg-dark: #121212;
+    --glass-bg: rgba(30, 30, 30, 0.6);
     --glass-border: rgba(255, 255, 255, 0.1);
+    --accent-orange: #E67E22;
+    --accent-gradient: linear-gradient(135deg, #E67E22, #F39C12);
+    
+    /* Crisis Cool Theme */
+    --crisis-blue-start: #0f2027;
+    --crisis-blue-mid: #203a43;
+    --crisis-blue-end: #2c5364;
+    --crisis-accent: #4ca1af;
+
+    /* Text */
+    --text-white: #ffffff;
+    --text-muted: #aaaaaa;
 }
 
-/* --- 3. Main Layout --- */
 body {
-    font-family: 'Neue Montreal', sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color-muted);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
     margin: 0;
-    /* This adds the glowing background effect */
-    background-image: radial-gradient(circle at center, rgba(255, 109, 41, 0.3) 0%, rgba(22, 19, 22, 0) 50%);
-    background-repeat: no-repeat;
-    background-position: center;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    background-image: radial-gradient(circle at top left, #2c1e18, transparent 40%),
+                      radial-gradient(circle at bottom right, #1a1a1a, transparent 40%);
+    background-attachment: fixed;
+    min-height: 100vh;
 }
 
-.chat-container {
+a { text-decoration: none; transition: 0.3s; }
+ul { list-style: none; padding: 0; }
+
+/* =========================================
+   2. SHARED GLASS COMPONENTS
+   ========================================= */
+
+/* The Standard Glass Box (Used in Chat, Activities, Dashboard) */
+.chat-container, .dashboard-card, .intro-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    margin: 5vh auto;
     width: 90%;
-    max-width: 800px;
-    height: 95vh;
-    /* The "Frosted Glass" effect */
-    background-color: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px); /* For Safari */
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden; /* Important for border-radius */
+    max-width: 900px;
+    overflow: hidden; /* Keeps neat corners */
 }
 
-.chat-window {
-    flex-grow: 1;
-    padding: 20px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 15px; /* Adds space between bubbles */
-}
+/* =========================================
+   3. BUTTONS & HOVER EFFECTS
+   ========================================= */
 
-/* Custom scrollbar for a cleaner look */
-.chat-window::-webkit-scrollbar {
-    width: 6px;
-}
-.chat-window::-webkit-scrollbar-thumb {
-    background: var(--glass-border);
-    border-radius: 3px;
-}
-
-/* --- 4. Chat Bubbles --- */
-.chat-message {
-    padding: 12px 18px;
-    border-radius: 20px;
-    max-width: 75%;
-    line-height: 1.5;
-    box-sizing: border-box;
-}
-
-.ai-message {
-    background-color: #453027; /* Dark Brown/Gray */
-    color: var(--text-color);
-    align-self: flex-start;
-    border-radius: 20px 20px 20px 5px; /* Slightly different shape */
-}
-
-.user-message {
-    background-color: var(--accent-color); /* Orange */
-    color: var(--text-color);
-    align-self: flex-end;
-    border-radius: 20px 20px 5px 20px; /* Slightly different shape */
-}
-
-
-/* --- 5. Input Form --- */
-.message-form {
-    display: flex;
-    padding: 15px;
-    border-top: 1px solid var(--glass-border);
-    background-color: rgba(0,0,0,0.1);
-}
-
-.message-input {
-    flex-grow: 1;
-    background: transparent;
-    border: 1px solid var(--glass-border);
-    color: var(--text-color);
-    border-radius: 20px;
-    padding: 10px 18px;
-    font-size: 1rem;
-    outline: none;
-}
-
-.message-input::placeholder {
-    color: var(--text-color-muted);
-}
-
-.message-input:focus {
-    border-color: var(--accent-color);
-}
-
-.message-form button {
-    border: none;
-    background-color: var(--accent-color);
-    color: var(--text-color);
-    padding: 10px 20px;
-    border-radius: 20px;
-    margin-left: 10px;
+/* Standard Action Button (Auth, Forms) */
+.modern-btn, .btn-finish-chat, .chat-form button {
+    background: var(--accent-gradient);
+    color: white;
+    border: 2px solid transparent;
+    border-radius: 8px; /* Or 30px for pills */
+    padding: 12px 20px;
+    font-weight: bold;
     cursor: pointer;
-    font-size: 1rem;
-    font-weight: 500; /* Medium weight */
-}
-/* Add this new section to your style.css file */
-
-/* --- Form Page Container --- */
-.form-container {
-    /* The "Frosted Glass" effect */
-    background-color: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    padding: 40px;
-    width: 80%;
-    max-width: 600px;
+    transition: all 0.3s ease;
+    display: inline-block;
     text-align: center;
 }
 
-.form-container h1 {
-    color: var(--text-color);
-    font-weight: 500; /* Medium weight */
-    margin-top: 0;
-    margin-bottom: 20px;
+/* THE PREMIUM HOVER: Black + Neon Orange */
+.modern-btn:hover, .btn-finish-chat:hover, .chat-form button:hover {
+    background: #000;
+    color: var(--accent-orange);
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 15px rgba(230, 126, 34, 0.4);
+    transform: translateY(-2px);
 }
 
-.form-container textarea {
-    width: 100%;
-    background: transparent;
-    border: 1px solid var(--glass-border);
-    color: var(--text-color);
-    border-radius: 12px;
-    padding: 15px;
-    font-size: 1rem;
-    font-family: 'Neue Montreal', sans-serif;
-    margin-bottom: 20px;
-    box-sizing: border-box; /* Important for padding and width */
-    resize: vertical;
-}
-
-.form-container textarea::placeholder {
-    color: var(--text-color-muted);
-}
-
-.form-container button {
-    border: none;
-    background-color: var(--accent-color);
-    color: var(--text-color);
-    padding: 12px 25px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 500;
-}
-/* Styling for the Yes/No button group */
-.button-group {
+/* Glass Button (History, Back, Secondary) */
+.btn-glass {
+    color: var(--accent-orange);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 16px;
+    border-radius: 30px;
+    border: 1px solid rgba(230, 126, 34, 0.3);
+    font-size: 0.9rem;
+    font-weight: bold;
     display: flex;
-    gap: 15px; /* Adds space between the buttons */
-    justify-content: center;
-    margin-top: 20px;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
 }
 
-.confirm-button, .deny-button {
-    border: 1px solid var(--accent-color);
-    padding: 12px 25px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: 500;
+.btn-glass:hover {
+    background: #000;
+    color: var(--accent-orange);
+    border-color: var(--accent-orange);
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+    transform: translateY(-2px);
 }
 
-.confirm-button {
-    background-color: var(--accent-color);
-    color: var(--text-color);
+/* Red Danger Button (Reset Password) */
+.btn-reset {
+    background: linear-gradient(90deg, #c0392b, #d35400);
+}
+.btn-reset:hover {
+    background: #000;
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 15px rgba(255, 107, 107, 0.4);
 }
 
-.deny-button {
-    background-color: transparent;
-    color: var(--text-color-muted);
-    border-color: var(--text-color-muted);
-}
-/* Add this new section to style.css */
-
-/* --- Loader Overlay --- */
-#loader-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
+/* =========================================
+   4. AUTHENTICATION PAGES (Split Screen)
+   ========================================= */
+.auth-wrapper {
     display: flex;
+    width: 900px;
+    height: 550px;
+    margin: 8vh auto;
+    background: #1e1e1e;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    overflow: hidden;
+    animation: slideUp 0.8s ease-out;
+}
+
+.auth-brand-side {
+    flex: 1;
+    background: linear-gradient(135deg, #d35400, #5d4037);
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
     color: white;
-    flex-direction: column;
+    padding: 40px;
+    text-align: center;
+    position: relative;
 }
-
-.spinner {
-    border: 4px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top: 4px solid #fff;
-    width: 40px;
-    height: 40px;
-    animation: spin 1s linear infinite;
-    margin-bottom: 20px;
+.auth-brand-side::after {
+    content: ""; position: absolute; top:0; left:0; right:0; bottom:0;
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(5px);
 }
+.auth-brand-content { position: relative; z-index: 2; }
+.auth-brand-content h1 { font-size: 2.5rem; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
 
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* --- Base Page & Chat Container --- */
-
-/* This styles your brown rectangle */
-.chat-container {
-    width: 90%;
-    max-width: 700px;
-    margin: 2rem auto; /* Centers it on the page */
-    padding: 20px;
-    
-    /* This is the translucent brown background from your screenshot */
-    background-color: rgba(60, 42, 33, 0.8); /* Translucent dark brown */
-    
-    border-radius: 15px;
-    
-    /* This is key: it makes chat bubbles stack from the top */
+.auth-form-side {
+    flex: 1;
+    background: #252525;
     display: flex;
     flex-direction: column;
-    gap: 15px; /* Spacing between bubbles */
+    justify-content: center;
+    padding: 50px;
+}
+.modern-input {
+    width: 100%; padding: 15px; margin-bottom: 20px;
+    background: #333; border: 1px solid #444; border-radius: 8px;
+    color: white; outline: none; box-sizing: border-box;
+    transition: 0.3s;
+}
+.modern-input:focus { border-color: var(--accent-orange); background: #3a3a3a; }
+
+/* =========================================
+   5. INTRO PAGE (Center Card)
+   ========================================= */
+.intro-card {
+    max-width: 700px;
+    padding: 50px;
+    text-align: center;
+    animation: fadeInScale 0.8s ease-out;
+}
+.intro-textarea {
+    width: 100%; height: 150px; padding: 20px;
+    border-radius: 16px; border: 2px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.2); color: white;
+    resize: none; font-size: 1.1rem; box-sizing: border-box;
+}
+.intro-textarea:focus { border-color: var(--accent-orange); outline: none; }
+
+/* =========================================
+   6. DEFAULT CHAT (One Box Style)
+   ========================================= */
+.chat-history {
+    height: 60vh;
+    min-height: 400px;
+    overflow-y: auto;
+    background: transparent !important; /* Invisible box */
+    border: none !important;
+    padding-right: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
-/* --- Chat Bubble Styling --- */
-
-/* Base style for all chat bubbles */
+/* Chat Bubbles */
 .chat-message {
+    max-width: 70%;
     padding: 12px 18px;
     border-radius: 18px;
-    max-width: 80%; /* Bubbles don't fill the whole width */
-    line-height: 1.4;
-    color: #FFFFFF; /* White text */
-}
-
-.chat-message p {
-    margin: 0; /* Remove default paragraph margins */
-}
-
-/* User chat bubble */
-.chat-message.user {
-    background-color: #007bff; /* Blue for user */
-    align-self: flex-end; /* Aligns to the right */
-    border-bottom-right-radius: 5px; /* Gives it a "tail" */
-}
-
-/* AI chat bubble */
-.chat-message.ai {
-    background-color: #495057; /* Dark gray for AI */
-    align-self: flex-start; /* Aligns to the left */
-    border-bottom-left-radius: 5px; /* Gives it a "tail" */
-}
-
-/* --- Form & Button Styling --- */
-
-/* Form for 'Yes' / 'No' buttons */
-.mood-confirm-form {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 10px;
-}
-
-/* Form for the main chat page */
-.chat-form {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.chat-form input[type="text"] {
-    flex-grow: 1; /* Input box takes up all available space */
-    padding: 10px;
-    border: none;
-    border-radius: 8px;
-    background-color: #f1f1f1;
-}
-
-/* Shared button style */
-.btn-yes,
-.btn-no,
-.btn-activity,
-.chat-form button {
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
-    color: white;
-    cursor: pointer;
-    text-decoration: none; /* For the 'a' tag */
-    font-weight: bold;
-}
-
-.btn-yes { background-color: #28a745; } /* Green */
-.btn-no { background-color: #dc3545; } /* Red */
-.btn-activity { background-color: #17a2b8; text-align: center; } /* Teal */
-.chat-form button { background-color: #007bff; } /* Blue */
-
-
-/* --- Activity Card Animations --- */
-
-/* This targets the card div inside the anchor tag */
-a > div {
-    transition: all 0.3s ease; /* Smooth animation */
+    font-size: 0.95rem;
+    line-height: 1.5;
     position: relative;
-    top: 0;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* On Mouse Hover */
-a > div:hover {
-    transform: translateY(-5px) scale(1.02); /* Move up and grow slightly */
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); /* Deep shadow for 3D effect */
-    background-color: rgba(255, 255, 255, 0.15) !important; /* Slightly brighter */
-    border-left: 5px solid #ff9f43 !important; /* Bright orange accent */
+.chat-message.user {
+    align-self: flex-end;
+    background: #007bff; /* Blue for User */
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-message.ai {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.1); /* Glass for AI */
+    color: #e0e0e0;
+    border-bottom-left-radius: 4px;
+}
+
+/* Footer Inputs */
+.chat-form input[type="text"] {
+    flex-grow: 1; padding: 15px 20px;
+    border-radius: 25px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.3); color: white; outline: none;
+}
+.chat-form input[type="text"]:focus { border-color: var(--accent-orange); }
+
+.btn-finish-chat { border-radius: 30px; margin-top: 15px; }
+
+/* =========================================
+   7. CRISIS MODE (Blue Theme)
+   ========================================= */
+.crisis-container {
+    width: 90%; max-width: 700px; height: 80vh;
+    margin: 5vh auto; padding: 20px;
+    background: linear-gradient(180deg, var(--crisis-blue-start), var(--crisis-blue-end));
+    border: 1px solid var(--crisis-accent);
+    box-shadow: 0 0 40px rgba(44, 83, 100, 0.5);
+    border-radius: 20px;
+    display: flex; flex-direction: column;
+}
+
+/* Blue Elements Overrides */
+.crisis-header h3 { color: var(--crisis-accent) !important; text-shadow: 0 0 10px rgba(76,161,175,0.3); }
+.crisis-container input[type="text"] { border-color: #2c5364; }
+.crisis-container button { background-color: #2c5364; }
+.crisis-container button:hover { background-color: var(--crisis-accent); box-shadow: 0 0 15px rgba(76,161,175,0.5); }
+.crisis-container a:hover { color: white !important; text-shadow: 0 0 8px white; }
+
+/* =========================================
+   8. ACTIVITIES (Accordion Tiles)
+   ========================================= */
+.activity-stack {
+    display: flex; flex-direction: column; gap: 15px;
+    width: 100%; max-width: 700px; margin: 30px auto;
+}
+
+.activity-tile {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 0 20px; padding-top: 18px;
+    height: 60px; /* Collapsed */
+    display: flex; flex-direction: column; justify-content: flex-start;
+    overflow: hidden; position: relative;
+    
+    /* CHANGE: Increased to 1.0s for a very smooth, slow open */
+    transition: all 1.0s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.activity-tile:hover {
+    height: 160px; /* Expanded */
+    background: rgba(40,40,40,0.95);
+    border-color: var(--accent-orange);
+    transform: scale(1.03) translateY(-2px);
     z-index: 10;
 }
 
+.activity-tile h3 {
+    color: white; font-size: 1.1rem; margin: 0;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.activity-tile h3::after { content: "▼"; font-size: 0.7rem; transition: 0.5s; color: #555; }
+.activity-tile:hover h3::after { transform: rotate(180deg); color: var(--accent-orange); }
+
+.tile-content {
+    opacity: 0; 
+    transform: translateY(10px);
+    display: none;
+    
+    /* CHANGE: Wait 0.3s before showing text so the box has time to open first */
+    transition: all 0.6s ease 0.3s;
+    margin-top: 10px; 
+}
+.activity-tile:hover .tile-content { opacity: 1; transform: translateY(0); display: block; }
+
+.tile-desc { color: #aaa; font-size: 0.85rem; margin-bottom: 10px; }
+.tile-action { color: var(--accent-orange); font-size: 0.75rem; font-weight: bold; text-align: right; text-transform: uppercase; }
+
+/* =========================================
+   9. DASHBOARD (History List)
+   ========================================= */
+.history-item {
+    padding: 20px; margin-bottom: 15px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid var(--accent-orange);
+    transition: 0.3s;
+}
+.history-item:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(5px);
+}
+.history-item.crisis {
+    border-left-color: #ff4444;
+    background: rgba(255, 68, 68, 0.1);
+}
+.history-date { font-size: 0.8rem; color: #aaa; text-transform: uppercase; }
+.history-mood { font-size: 1.1rem; font-weight: bold; color: var(--accent-orange); }
+
+/* =========================================
+   10. ANIMATIONS
+   ========================================= */
+@keyframes slideUp { from { opacity:0; transform:translateY(50px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeInScale { from { opacity:0; transform:scale(0.95) translateY(20px); } to { opacity:1; transform:scale(1) translateY(0); } }
+@keyframes popIn { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
+
+
+/* --- 1. AUTH PAGE LINKS HOVER --- */
+.auth-links a {
+    transition: all 0.3s ease;
+}
+.auth-links a:hover {
+    color: #fff !important;
+    text-shadow: 0 0 8px rgba(230, 126, 34, 0.6); /* Orange Glow */
+    text-decoration: underline;
+}
+
+/* --- 2. ACTIVITY TILES (User Request: Turn Orange on Hover) --- */
+.activity-tile:hover {
+    height: 160px;
+    /* SOLID ORANGE GRADIENT BACKGROUND */
+    background: linear-gradient(135deg, #E67E22, #F39C12);
+    border-color: #fff;
+    transform: scale(1.03) translateY(-2px);
+    z-index: 10;
+    box-shadow: 0 15px 40px rgba(230, 126, 34, 0.4); /* Strong Orange Shadow */
+}
+
+/* Force Text to Black on Hover for contrast */
+.activity-tile:hover h3,
+.activity-tile:hover .tile-desc,
+.activity-tile:hover .tile-action {
+    color: #000 !important;
+    text-shadow: none;
+}
+
+.activity-tile:hover h3::after {
+    color: #000 !important; /* Arrow turns black */
+}
+
+/* --- 3. ACTIVITY DETAIL PAGE BUTTONS --- */
+.btn-secondary-glass {
+    /* Style for "Back" and "Continue Chatting" on detail page */
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #666;
+    color: #aaa;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s;
+    background: rgba(0,0,0,0.2);
+}
+
+.btn-secondary-glass:hover {
+    background: #000;
+    color: #E67E22;
+    border-color: #E67E22;
+    box-shadow: 0 0 15px rgba(230, 126, 34, 0.3);
+}
+
+/* --- 4. EXIT SESSION LINK HOVER --- */
+.exit-session-link {
+    color: #666;
+    font-size: 0.8rem;
+    text-decoration: none;
+    border-bottom: 1px dotted #666;
+    transition: all 0.3s ease;
+    padding-bottom: 2px;
+}
+
+.exit-session-link:hover {
+    color: #ff6b6b; /* Turns subtle red to indicate "leaving" */
+    border-bottom-color: #ff6b6b;
+    text-shadow: 0 0 8px rgba(255, 107, 107, 0.4);
+    transform: translateY(-1px);
+}

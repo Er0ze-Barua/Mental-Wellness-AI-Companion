@@ -28,14 +28,15 @@
         </p>
     </div>
 
-    <div style="display: flex; gap: 15px; justify-content: center;">
-        <a href="{% url 'activity_select' %}" class="btn-activity" style="background-color: #6c757d; padding: 12px 25px;">
-            &larr; Back
-        </a>
-        <a href="{% url 'default_chat' %}" class="btn-yes" style="padding: 12px 25px;">
-            I'm Done (Return to Chat)
-        </a>
-    </div>
+    <div style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+    
+    <a href="{% url 'activity_select' %}" class="btn-secondary-glass">
+        &larr; Back to Activities
+    </a>
+
+    <a href="{% url 'default_chat' %}" class="btn-secondary-glass">
+        I'm done (Return to Chat)
+    </a>
 
 </div>
 {% endblock %}

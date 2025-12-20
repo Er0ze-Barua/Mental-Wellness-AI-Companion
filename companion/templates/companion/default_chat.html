@@ -2,9 +2,15 @@
 {% load static %}
 
 {% block content %}
-<div class="chat-container">
+<div class="chat-container" style="height: 85vh; display: flex; flex-direction: column; padding: 40px;">
 
-    <div class="chat-history">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h2 style="color: #E67E22; margin: 0; font-size: 1.5rem; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+            Hey <span style="color: #fff;">{{ user.username|title }}</span>, if you have something on your mind, I am all ears.
+        </h2>
+    </div>
+
+    <div class="chat-history" id="chat-box">
         {% for message in chat_history %}
             <div class="chat-message {{ message.sender }}">
                 <p>{{ message.message|linebreaksbr }}</p>
@@ -12,15 +18,31 @@
         {% endfor %}
     </div>
 
-    <form class="chat-form" method="POST">
-        {% csrf_token %}
-        <input type="text" name="user_text" placeholder="Type your message..." autocomplete="off" required>
-        <button type="submit">Send</button>
-    </form>
+    <div style="flex-shrink: 0; margin-top: auto;">
+        
+        <form class="chat-form" method="POST" style="display: flex; gap: 10px;">
+            {% csrf_token %}
+            <input type="text" name="user_text" placeholder="Type here..." autocomplete="off" required>
+            <button type="submit">Send</button>
+        </form>
 
-    <a href="{% url 'process_chat_summary' %}" class="btn btn-activity">
-        I'm ready for an activity
-    </a>
+        <a href="{% url 'process_chat_summary' %}" class="btn-finish-chat" style="margin-top: 15px;">
+            I'm ready for an activity &rarr;
+        </a>
+        
+        <div style="text-align: center; margin-top: 15px;">
+        <a href="{% url 'intro' %}" class="exit-session-link">Exit Session</a>        </div>
+    </div>
 
 </div>
+
+<script>
+    function scrollToBottom() {
+        const chatBox = document.getElementById('chat-box');
+        if(chatBox) {
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    }
+    window.onload = scrollToBottom;
+</script>
 {% endblock %}

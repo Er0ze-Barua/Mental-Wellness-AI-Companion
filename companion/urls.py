@@ -25,7 +25,7 @@ urlpatterns = [
     path('process-summary/', views.process_chat_summary, name='process_chat_summary'),
     path('activities/', views.activity_select_view, name='activity_select'),
     
-    # --- THIS IS THE FIX ---
+    
     # We replaced 'activity_placeholder' with 'activity_detail' that accepts a title
     path('activity/<str:title>/', views.activity_detail_view, name='activity_detail'),
 ]

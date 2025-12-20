@@ -21,7 +21,7 @@ from .ai_services import ai_services
 from .models import ChatMessage, UserProfile, SessionSummary
 from .activities import ACTIVITIES
 
-# --- Helper: Build a fast lookup map for activities ---
+# Helper: Build a fast lookup map for activities ---
 try:
     ALL_ACTIVITIES_MAP = {
         act['title']: act
@@ -32,17 +32,17 @@ except KeyError as e:
     raise RuntimeError(f"Failed to build activity map. Check 'activities.py'. Is 'title' a key in every activity? Error: {e}")
 
 
-# --- AUTHENTICATION VIEWS ---
+# AUTHENTICATION PART OF VIEWS FLE
 
 def register_view(request):
     if request.method == 'POST':
-        # 1. Grab data manually from HTML inputs
+        # grab the data manually from HTML inputs
         username = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
         pin = request.POST.get('security_pin')
         
-        # 2. Validation Checks
+        # calidation checks of the input information
         if User.objects.filter(username=username).exists():
             return render(request, 'companion/register.html', {'error': 'Username already exists.'})
         
@@ -50,13 +50,13 @@ def register_view(request):
             return render(request, 'companion/register.html', {'error': 'PIN must be exactly 4 digits.'})
 
         try:
-            # 3. Create User
+            # creating user
             user = User.objects.create_user(username=username, email=email, password=password)
             
-            # 4. Create Profile with PIN
+            # create profile with PIN
             UserProfile.objects.create(user=user, security_pin=pin)
             
-            # 5. Auto-Login & Redirect
+            # login & redirect
             login(request, user)
             return redirect('intro')
             
@@ -70,7 +70,7 @@ def login_view(request):
         u = request.POST.get('username')
         p = request.POST.get('password')
         
-        # Manual Authentication
+        # manual authentication
         user = authenticate(request, username=u, password=p)
         
         if user is not None:
@@ -93,7 +93,7 @@ def reset_password_view(request):
         
         try:
             user = User.objects.get(username=username)
-            # Check PIN
+            # check PIN for security
             if hasattr(user, 'userprofile') and user.userprofile.security_pin == pin:
                 user.set_password(new_password)
                 user.save()
@@ -106,7 +106,7 @@ def reset_password_view(request):
     return render(request, 'companion/reset_password.html')
 
 
-# --- CORE VIEWS (Protected) ---
+# CORE PART OF VIEWS FILE 
 
 @login_required(login_url='login')
 def intro_view(request):
@@ -124,10 +124,10 @@ def intro_view(request):
         if not user_text:
             return redirect('intro')
 
-        # --- CRISIS DETECTION ---
+        # CRISIS DETECTION
         if ai_services.is_crisis(user_text):
             session_id = request.session.get('chat_session_id')
-            # Force NEW session ID for isolation
+            # forcing new crisis session ID for isolation
             crisis_session_id = str(uuid.uuid4())
             request.session['chat_session_id'] = crisis_session_id 
             
@@ -141,7 +141,7 @@ def intro_view(request):
                 user=request.user, sender='ai', message=ai_response, session_id=crisis_session_id
             )
             
-            # Save History
+            # save history
             SessionSummary.objects.create(
                 user=request.user,
                 detected_mood="CRISIS",
@@ -151,12 +151,12 @@ def intro_view(request):
             
             return redirect('crisis_chat')
         
-        # --- Normal Flow ---
+        # normal flow of the program
         # Force fresh session ID for normal chat
         normal_session_id = str(uuid.uuid4())
         request.session['normal_session_id'] = normal_session_id
 
-        # Save Intro Msg
+        # save intro message
         ChatMessage.objects.create(
             user=request.user, sender='user', message=user_text, session_id=normal_session_id
         )
@@ -221,7 +221,7 @@ def mood_confirm_view(request):
     except IndexError:
         return _redirect_to_default_chat(request)
 
-    # Pre-heat Gemma logic
+    # pre-heat Gemma logic
     def wake_up_gemma():
         try:
             ai_services.llm.invoke("system wake up")
@@ -308,7 +308,7 @@ def activity_detail_view(request, title):
 
 @login_required(login_url='login')
 def default_chat_view(request):
-    # Only look for NORMAL session ID
+    # only look for NORMAL session ID
     session_id = request.session.get('normal_session_id')
     if not session_id:
         session_id = str(uuid.uuid4())
@@ -344,7 +344,7 @@ def default_chat_view(request):
                     return JsonResponse({'redirect': reverse('crisis_chat')})
                 return redirect('crisis_chat')
 
-            # Normal Chat
+            # normal chat
             ChatMessage.objects.create(user=request.user, sender='user', message=user_text, session_id=session_id)
             ai_response = ai_services.get_rag_response(user_text, request.user.id)
             ChatMessage.objects.create(user=request.user, sender='ai', message=ai_response, session_id=session_id)
@@ -400,7 +400,7 @@ def activity_placeholder_view(request):
     return render(request, 'companion/activity_placeholder.html', {})
 
 
-# --- Helper Functions ---
+#  Helper Functions
 
 def _redirect_to_default_chat(request):
     request.session['mood_confirm_attempts'] = 0
